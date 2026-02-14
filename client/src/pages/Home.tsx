@@ -336,7 +336,7 @@ export default function Home() {
               <ul className="space-y-2 text-white/80">
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4" />
-                  <span>(11) 9999-9999</span>
+                  <span>(11) 962829798</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4" />
