@@ -340,7 +340,7 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4" />
-                  <span>contato@advocacia.com.br</span>
+                  <span>sanchez.pereira@adv.oabsp.org.br</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <MapPin className="w-4 h-4" />
