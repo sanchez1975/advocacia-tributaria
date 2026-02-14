@@ -30,11 +30,14 @@ export default function Home() {
       {/* Header/Navegação */}
       <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
         <nav className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
             <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-lg">AT</span>
             </div>
-            <span className="font-bold text-xl text-primary hidden sm:inline">Advocacia Tributária</span>
+            <div>
+              <span className="font-bold text-xl text-primary block">Dr. Sergio Sanchez Pereira</span>
+              <span className="text-xs text-primary/70">OAB/SP 501.966</span>
+            </div>
           </div>
           <div className="flex gap-4">
             <Button variant="ghost" className="text-foreground hover:text-primary">
@@ -318,7 +321,10 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h4 className="font-bold text-lg mb-4">Advocacia Tributária</h4>
+              <h4 className="font-bold text-lg mb-4">Dr. Sergio Sanchez Pereira</h4>
+              <p className="text-white/80 text-sm mb-2">
+                OAB/SP 501.966
+              </p>
               <p className="text-white/80">
                 Especialista em Direito Tributário e Planejamento Fiscal para empresas e pessoas físicas.
               </p>
@@ -344,21 +350,21 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-2">
                   <MapPin className="w-4 h-4" />
-                  <span>São Paulo, SP</span>
+                  <span>Rua Angelo Corradini, 400 - Torre 6, Apto 47<br/>Vila Nambi, Jundiaí - SP, 13219-071</span>
                 </li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold text-lg mb-4">Redes Sociais</h4>
               <ul className="space-y-2 text-white/80">
-                <li><a href="#" className="hover:text-white transition">LinkedIn</a></li>
+                <li><a href="https://www.linkedin.com/in/sergio-sanchez-pereira-ab52313b1/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">LinkedIn</a></li>
                 <li><a href="#" className="hover:text-white transition">Instagram</a></li>
                 <li><a href="#" className="hover:text-white transition">WhatsApp</a></li>
               </ul>
             </div>
           </div>
           <div className="border-t border-white/20 pt-8 text-center text-white/80">
-            <p>&copy; 2026 Advocacia Tributária. Todos os direitos reservados.</p>
+            <p>&copy; 2026 Dr. Sergio Sanchez Pereira - Advocacia Tributária. Todos os direitos reservados.</p>
           </div>
         </div>
       </footer>
