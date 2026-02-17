@@ -4,6 +4,8 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import { createContact, getContacts, updateContactStatus } from "./db";
+import { sendContactNotificationEmail } from "./_core/email";
+import { ENV } from "./_core/env";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -37,6 +39,16 @@ export const appRouter = router({
           message: input.message,
           status: "novo",
         });
+        
+        if (ENV.resendApiKey) {
+          await sendContactNotificationEmail("sanchez.pereira@adv.oabsp.org.br", {
+            name: input.name,
+            email: input.email,
+            phone: input.phone,
+            message: input.message,
+          });
+        }
+        
         return { success: true };
       }),
 

@@ -15,13 +15,16 @@
 - [x] Interface responsiva para o painel administrativo
 - [x] Notificações com toast para feedback do usuário
 
+## Funcionalidades em Desenvolvimento
+
+- [x] Envio automático de emails quando um contato é recebido (Resend)
+- [x] Integração com WhatsApp para contato direto
+- [x] Dashboard com estatísticas de contatos
+
 ## Funcionalidades Futuras (Opcional)
 
-- [ ] Envio automático de emails quando um contato é recebido
 - [ ] Exportação de contatos em CSV/PDF
 - [ ] Filtros avançados por data
-- [ ] Integração com WhatsApp para notificações
-- [ ] Dashboard com estatísticas de contatos
 - [ ] Agendamento automático de consultas
 - [ ] Sistema de templates de resposta
 - [ ] Integração com CRM externo
@@ -40,14 +43,21 @@
 ### Para Usuários Finais
 1. Preencher o formulário de contato na página inicial
 2. O contato será salvo automaticamente no banco de dados
-3. Dr. Sergio receberá uma notificação
+3. Dr. Sergio receberá uma notificação por email
 
-### Para Administradores
-1. Acessar `/admin/contacts` (requer autenticação como admin)
-2. Visualizar todos os contatos recebidos
-3. Filtrar por status (novo, respondido, arquivado)
-4. Atualizar o status de cada contato
-5. Clicar no email ou telefone para entrar em contato direto
+### Para Administradores - Painel de Contatos
+Acesse `/admin/contacts` para:
+- Visualizar todos os contatos com filtros por status
+- Clicar em WhatsApp para conversar direto
+- Clicar em Email para responder
+- Atualizar status: Novo → Respondido → Arquivado
+
+### Para Administradores - Dashboard
+Acesse `/admin/dashboard` para:
+- Ver métricas em tempo real (total, novos, respondidos, taxa de resposta)
+- Visualizar contatos hoje e esta semana
+- Gráfico de distribuição por status
+- Ações rápidas para gerenciamento
 
 ## Status do Projeto
 

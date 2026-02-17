@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
-import { Loader2, Mail, Phone, Calendar, AlertCircle, CheckCircle2, Archive } from "lucide-react";
+import { Loader2, Mail, Phone, Calendar, AlertCircle, CheckCircle2, Archive, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
 import { getLoginUrl } from "@/const";
@@ -196,7 +196,22 @@ export default function AdminContacts() {
                     <span>{formatDate(contact.createdAt)}</span>
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 flex-wrap">
+                    {contact.phone && (
+                      <a
+                        href={`https://wa.me/${contact.phone.replace(/\D/g, '')}?text=Olá%20${encodeURIComponent(contact.name)},%20recebi%20sua%20solicitação.%20Como%20posso%20ajudá-lo?`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Button
+                          size="sm"
+                          className="bg-green-500 hover:bg-green-600 text-white"
+                        >
+                          <MessageCircle className="w-4 h-4 mr-1" />
+                          WhatsApp
+                        </Button>
+                      </a>
+                    )}
                     {contact.status !== "novo" && (
                       <Button
                         size="sm"
