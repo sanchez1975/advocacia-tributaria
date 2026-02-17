@@ -1,7 +1,10 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, CheckCircle2, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone, Mail, MapPin, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 /**
  * Design Philosophy: Autoridade Moderna com Personalidade
@@ -12,6 +15,10 @@ import { useState } from "react";
  */
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -19,10 +26,23 @@ export default function Home() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const createContactMutation = trpc.contacts.create.useMutation({
+    onSuccess: () => {
+      toast.success("Contato enviado com sucesso!");
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    },
+    onError: (error) => {
+      toast.error(error.message || "Erro ao enviar contato");
+    },
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Formulário enviado:", formData);
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    if (!formData.name || !formData.email || !formData.message) {
+      toast.error("Preencha todos os campos obrigatórios");
+      return;
+    }
+    await createContactMutation.mutateAsync(formData);
   };
 
   return (
@@ -306,9 +326,17 @@ export default function Home() {
                 </div>
                 <Button
                   type="submit"
-                  className="w-full bg-secondary hover:bg-orange-600 text-white font-semibold py-2"
+                  disabled={createContactMutation.isPending}
+                  className="w-full bg-secondary hover:bg-orange-600 text-white font-semibold py-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Enviar Solicitação
+                  {createContactMutation.isPending ? (
+                    <>
+                      <Loader2 className="inline mr-2 w-4 h-4 animate-spin" />
+                      Enviando...
+                    </>
+                  ) : (
+                    "Enviar Solicitação"
+                  )}
                 </Button>
               </form>
             </div>
