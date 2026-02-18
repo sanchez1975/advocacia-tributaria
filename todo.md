@@ -20,13 +20,14 @@
 - [x] Envio automático de emails quando um contato é recebido (Resend)
 - [x] Integração com WhatsApp para contato direto
 - [x] Dashboard com estatísticas de contatos
+- [x] Campo de origem (Como nos encontrou?)
+- [x] Sistema de templates de resposta por email
+- [x] Integração com Google Calendar para agendamento
 
 ## Funcionalidades Futuras (Opcional)
 
 - [ ] Exportação de contatos em CSV/PDF
 - [ ] Filtros avançados por data
-- [ ] Agendamento automático de consultas
-- [ ] Sistema de templates de resposta
 - [ ] Integração com CRM externo
 
 ## Notas Técnicas

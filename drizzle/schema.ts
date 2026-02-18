@@ -32,10 +32,26 @@ export const contacts = mysqlTable("contacts", {
   email: varchar("email", { length: 320 }).notNull(),
   phone: varchar("phone", { length: 20 }),
   message: text("message").notNull(),
+  origin: mysqlEnum("origin", ["google", "linkedin", "indicacao", "redes-sociais", "outro"]).default("outro"),
   status: mysqlEnum("status", ["novo", "respondido", "arquivado"]).default("novo").notNull(),
+  scheduledAt: timestamp("scheduledAt"),
+  googleCalendarEventId: varchar("googleCalendarEventId", { length: 255 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
 export type Contact = typeof contacts.$inferSelect;
 export type InsertContact = typeof contacts.$inferInsert;
+
+// Tabela para armazenar templates de resposta
+export const emailTemplates = mysqlTable("emailTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  subject: varchar("subject", { length: 255 }).notNull(),
+  body: text("body").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EmailTemplate = typeof emailTemplates.$inferSelect;
+export type InsertEmailTemplate = typeof emailTemplates.$inferInsert;

@@ -1,6 +1,6 @@
 import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, contacts, InsertContact } from "../drizzle/schema";
+import { InsertUser, users, contacts, InsertContact, emailTemplates, InsertEmailTemplate } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -140,6 +140,97 @@ export async function updateContactStatus(id: number, status: "novo" | "respondi
       .where(eq(contacts.id, id));
   } catch (error) {
     console.error("[Database] Failed to update contact:", error);
+    throw error;
+  }
+}
+
+// Templates de Email
+export async function createEmailTemplate(template: InsertEmailTemplate) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create template: database not available");
+    throw new Error("Database not available");
+  }
+
+  try {
+    const result = await db.insert(emailTemplates).values(template);
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to create template:", error);
+    throw error;
+  }
+}
+
+export async function getEmailTemplates() {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get templates: database not available");
+    return [];
+  }
+
+  try {
+    const result = await db
+      .select()
+      .from(emailTemplates)
+      .orderBy(desc(emailTemplates.createdAt));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to get templates:", error);
+    return [];
+  }
+}
+
+export async function getEmailTemplateById(id: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get template: database not available");
+    return undefined;
+  }
+
+  try {
+    const result = await db
+      .select()
+      .from(emailTemplates)
+      .where(eq(emailTemplates.id, id))
+      .limit(1);
+    return result.length > 0 ? result[0] : undefined;
+  } catch (error) {
+    console.error("[Database] Failed to get template:", error);
+    return undefined;
+  }
+}
+
+export async function updateEmailTemplate(id: number, template: Partial<InsertEmailTemplate>) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot update template: database not available");
+    throw new Error("Database not available");
+  }
+
+  try {
+    await db
+      .update(emailTemplates)
+      .set(template)
+      .where(eq(emailTemplates.id, id));
+  } catch (error) {
+    console.error("[Database] Failed to update template:", error);
+    throw error;
+  }
+}
+
+export async function deleteEmailTemplate(id: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot delete template: database not available");
+    throw new Error("Database not available");
+  }
+
+  try {
+    await db
+      .delete(emailTemplates)
+      .where(eq(emailTemplates.id, id));
+  } catch (error) {
+    console.error("[Database] Failed to delete template:", error);
     throw error;
   }
 }

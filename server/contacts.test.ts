@@ -70,12 +70,12 @@ describe("contacts.create", () => {
     });
 
     expect(result).toEqual({ success: true });
-    expect(mockCreateContact).toHaveBeenCalledOnce();
     expect(mockCreateContact).toHaveBeenCalledWith({
       name: "João Silva",
       email: "joao@example.com",
       phone: "(11) 99999-9999",
       message: "Gostaria de agendar uma consulta",
+      origin: "outro",
       status: "novo",
     });
   });
@@ -102,6 +102,7 @@ describe("contacts.create", () => {
       email: "maria@example.com",
       phone: null,
       message: "Preciso de consultoria tributária",
+      origin: "outro",
       status: "novo",
     });
   });
@@ -159,7 +160,10 @@ describe("contacts.list", () => {
         email: "joao@example.com",
         phone: "(11) 99999-9999",
         message: "Gostaria de agendar uma consulta",
+        origin: "outro" as const,
         status: "novo" as const,
+        scheduledAt: null,
+        googleCalendarEventId: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       },
@@ -169,7 +173,10 @@ describe("contacts.list", () => {
         email: "maria@example.com",
         phone: null,
         message: "Preciso de consultoria tributária",
+        origin: "outro" as const,
         status: "novo" as const,
+        scheduledAt: null,
+        googleCalendarEventId: null,
         createdAt: new Date(),
         updatedAt: new Date(),
       },

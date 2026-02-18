@@ -24,12 +24,13 @@ export default function Home() {
     email: "",
     phone: "",
     message: "",
+    origin: "outro" as const,
   });
 
   const createContactMutation = trpc.contacts.create.useMutation({
     onSuccess: () => {
       toast.success("Contato enviado com sucesso!");
-      setFormData({ name: "", email: "", phone: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", message: "", origin: "outro" });
     },
     onError: (error) => {
       toast.error(error.message || "Erro ao enviar contato");
@@ -42,7 +43,13 @@ export default function Home() {
       toast.error("Preencha todos os campos obrigatórios");
       return;
     }
-    await createContactMutation.mutateAsync(formData);
+    await createContactMutation.mutateAsync({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      origin: formData.origin,
+    });
   };
 
   return (
@@ -311,6 +318,23 @@ export default function Home() {
                     className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                     placeholder="(11) 99999-9999"
                   />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Como nos encontrou?
+                  </label>
+                  <select
+                    value={formData.origin}
+                    onChange={(e) => setFormData({ ...formData, origin: e.target.value as any })}
+                    className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                  >
+                    <option value="outro">Selecione uma opção</option>
+                    <option value="google">Google / Busca</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="indicacao">Indicação</option>
+                    <option value="redes-sociais">Redes Sociais</option>
+                    <option value="outro">Outro</option>
+                  </select>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
